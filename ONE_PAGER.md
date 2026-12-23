@@ -9,7 +9,7 @@
 | Measure | Result |
 | --- | --- |
 | Live API checks | 15 of 15 passed (23 December 2026) |
-| Agent test cases | TO FILL |
+| Agent test cases, by chat | 18 of 24 pass, 3 of them after a fix. 2 partly run, 4 not run |
 | Reply time, median | TO FILL |
 | Reply time, worst | TO FILL |
 | Cost per test call | TO FILL |
