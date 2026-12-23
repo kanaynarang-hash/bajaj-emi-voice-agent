@@ -50,6 +50,12 @@ def apply(agent, with_key):
         tools["multilingual_config"]["languages"][code]["synthesizer"]["fallbacks"] = backup
     for lang in task["tools_config"]["multilingual_config"]["languages"].values():
         lang["system_prompt"] = read("system_prompt.md")
+    filler = {}
+    for f in (ROOT / "agent" / "tools").glob("*.json"):
+        spec = json.loads(f.read_text())
+        filler[spec["name"]] = spec["pre_call_message"]  # one line per language
+    for tool in tools["api_tools"]["tools"]:
+        tool["pre_call_message"] = filler[tool["name"]]
     if with_key:
         params = task["tools_config"]["api_tools"]["tools_params"]
         for f in (ROOT / "agent" / "tools").glob("*.json"):
@@ -83,6 +89,7 @@ if __name__ == "__main__":
         "backup voices": all(l["synthesizer"]["fallbacks"] for l in t["tools_config"]["multilingual_config"]["languages"].values()),
         "no extra goodbye": not any((t["task_config"]["call_hangup_message"] or {}).values()),
         "outcome logging": bool(now["dispositions"]),
+        "waiting line in both languages": all({"en", "hi"} <= set(x["pre_call_message"] or {}) for x in t["tools_config"]["api_tools"]["tools"]),
         "3 tools": len(tokens) == 3,
         "class key in all 3 tools": all("PASTE" not in k and len(k) > 10 for k in tokens),
     }

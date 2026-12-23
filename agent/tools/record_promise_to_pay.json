@@ -1,7 +1,7 @@
 {
   "name": "record_promise_to_pay",
   "description": "Use this when a verified borrower agrees to pay on a later date, in full or in part. The date must be from 2026-12-23 to 2027-01-04. Read the date and amount back and call it only after the borrower says a clear yes to that exact read-back. 'Maybe' or 'I will try' is not a yes. Call it once. Do not call it if the EMI status is paid.",
-  "pre_call_message": "Thank you. I am noting your payment date now.",
+  "pre_call_message": {"en": "Thank you. I am noting your payment date now.", "hi": "धन्यवाद। मैं आपकी payment की तारीख नोट कर रही हूँ।"},
   "parameters": {
     "type": "object",
     "properties": {
