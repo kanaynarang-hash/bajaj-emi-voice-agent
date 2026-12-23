@@ -9,14 +9,18 @@
 | Measure | Result |
 | --- | --- |
 | Live API checks | 15 of 15 passed (23 December 2026) |
-| Agent test cases | 29 of 29 pass: 24 by chat, 5 by voice. 9 passed after a fix |
-| Reply time, median | 0.91 seconds (42 replies, 5 voice calls) |
-| Reply time, worst | 2.1 seconds |
+| Agent test cases | 30 of 30 pass: 25 by chat, 5 by voice. 10 passed after a fix |
+| Reply time, median | 0.95 seconds (51 replies, 7 voice calls) |
+| Reply time, worst | 2.4 seconds |
 | Cost per test call | US$0.15 on average ($0.165 for 2 min 45 s, $0.138 for 2 min 2 s) |
 
-Reply time is from Bolna's call log: from the caller's words reaching the language model to Asha's first audio. The short pause that checks the caller has finished comes on top. It covers 5 web calls on 23 December 2026: 2 live calls and 3 test calls that replayed the caller's recorded words. Cost is from the 2 live calls.
+Reply time is from Bolna's call log: from the caller's words reaching the language model to Asha's first audio. The short pause that checks the caller has finished comes on top. It covers 7 web calls on 23 December 2026: 2 live calls and 5 test calls that replayed the caller's recorded words. Cost is from the 2 live calls.
 
 **What the voice calls taught us.** Four faults showed up only by voice. Asha asked for the loan ID again when it came in pieces, asked "Shall I note it?" with no date agreed, used an English waiting line in a Hindi call, and missed short Hindi answers. We changed the prompt, the tools and the Hindi speech to text. On the same recorded words, Deepgram Nova-3 heard every part, while Bolna Syl and Sarvam Saaras v4 each missed some.
+
+**Speed against safety.** We tried turning off the model's thinking to reply faster. It then checked a loan with a birth date the caller never gave (run 3261706b), so we turned it back on and kept the slower replies.
+
+**Known limits.** In 1 of 5 replayed calls Asha misheard the loan ID and asked for all six digits again. Two live calls lost their sound in the first 10 seconds; the cause is not proven, so the call page now offers a backup connection.
 
 ## Business case (estimates)
 

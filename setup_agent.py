@@ -52,6 +52,7 @@ def apply(agent, with_key):
     tools = task["tools_config"]
     tools["transcriber"]["fallbacks"] = STT_BACKUP
     tools["llm_agent"]["llm_config"]["fallbacks"] = LLM_BACKUP
+    tools["llm_agent"]["llm_config"]["reasoning_effort"] = "low"  # "none" is faster but invented a birth date (run 3261706b)
     tools["synthesizer"]["fallbacks"] = TTS_BACKUP["en"]
     for code, backup in TTS_BACKUP.items():
         tools["multilingual_config"]["languages"][code]["synthesizer"]["fallbacks"] = backup
@@ -97,6 +98,7 @@ if __name__ == "__main__":
         "Hindi speech to text": t["tools_config"]["multilingual_config"]["languages"]["hi"]["transcriber"]["model"] == HINDI_STT["model"],
         "not-heard line": t["task_config"]["check_user_online_message"] == NOT_HEARD,
         "backup speech to text": bool(t["tools_config"]["transcriber"]["fallbacks"]),
+        "thinking level": t["tools_config"]["llm_agent"]["llm_config"].get("reasoning_effort") == "low",
         "backup language model": bool(t["tools_config"]["llm_agent"]["llm_config"]["fallbacks"]),
         "backup voices": all(l["synthesizer"]["fallbacks"] for l in t["tools_config"]["multilingual_config"]["languages"].values()),
         "no extra goodbye": not any((t["task_config"]["call_hangup_message"] or {}).values()),
