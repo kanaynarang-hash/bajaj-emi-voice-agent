@@ -15,6 +15,11 @@ ENV = dict(l.strip().split("=", 1) for l in (ROOT / ".env").read_text().splitlin
 
 # If one provider goes down, the call carries on with the backup.
 STT_BACKUP = [{"provider": "sarvam", "model": "saaras:v3", "stream": True}]
+# Hindi: Bolna Syl dropped short answers such as "zero three" on a real call (run b3323701); on the same audio Nova-3 heard them, Sarvam v4 missed digits.
+HINDI_STT = {"provider": "deepgram", "model": "nova-3", "language": "hi", "stream": True, "endpointing": 300,
+             "fallbacks": [{"provider": "bolna", "model": "syl", "language": "hi", "stream": True}]}
+NOT_HEARD = {"en": "Sorry, I could not hear you. Could you say that again?",
+             "hi": "माफ़ कीजिए, मुझे सुनाई नहीं दिया। क्या आप फिर से बोलेंगे?"}
 LLM_BACKUP = [{"provider": "azure", "model": "azure/gpt-5.4-mini"}]
 TTS_BACKUP = {"en": [{"provider": "azuretts", "stream": True, "provider_config": {"voice": "Neerja", "model": "neural", "language": "en-IN"}}],
               "hi": [{"provider": "azuretts", "stream": True, "provider_config": {"voice": "Swara", "model": "neural", "language": "hi-IN"}}]}
@@ -41,6 +46,8 @@ def apply(agent, with_key):
     task = agent["tasks"][0]
     task["task_config"].update(call_cancellation_prompt=read("hangup_prompt.md"),
                                hangup_after_LLMCall=True, noise_cancellation_level=85,
+                               check_user_online_message=NOT_HEARD, trigger_user_online_message_after=7,
+                               incremental_delay=700,  # callers pause inside a loan ID or a birth date
                                call_hangup_message={"en": "", "hi": ""})  # Asha says her own goodbye
     tools = task["tools_config"]
     tools["transcriber"]["fallbacks"] = STT_BACKUP
@@ -48,6 +55,9 @@ def apply(agent, with_key):
     tools["synthesizer"]["fallbacks"] = TTS_BACKUP["en"]
     for code, backup in TTS_BACKUP.items():
         tools["multilingual_config"]["languages"][code]["synthesizer"]["fallbacks"] = backup
+    tools["transcriber"]["context"] = ("Phone call from Bajaj Finance about a loan EMI. The caller says a six digit loan ID "
+                                       "one digit at a time, a date of birth and a payment date, in Hindi or English.")
+    tools["multilingual_config"]["languages"]["hi"]["transcriber"] = HINDI_STT
     for lang in task["tools_config"]["multilingual_config"]["languages"].values():
         lang["system_prompt"] = read("system_prompt.md")
     filler = {}
@@ -84,6 +94,8 @@ if __name__ == "__main__":
         "hang-up rule": t["task_config"]["call_cancellation_prompt"].strip() == read("hangup_prompt.md"),
         "noise cancellation": t["task_config"]["noise_cancellation_level"] == 85,
         "calling hours": (now["calling_guardrails"] or {}).get("call_end_hour") == 19,
+        "Hindi speech to text": t["tools_config"]["multilingual_config"]["languages"]["hi"]["transcriber"]["model"] == HINDI_STT["model"],
+        "not-heard line": t["task_config"]["check_user_online_message"] == NOT_HEARD,
         "backup speech to text": bool(t["tools_config"]["transcriber"]["fallbacks"]),
         "backup language model": bool(t["tools_config"]["llm_agent"]["llm_config"]["fallbacks"]),
         "backup voices": all(l["synthesizer"]["fallbacks"] for l in t["tools_config"]["multilingual_config"]["languages"].values()),

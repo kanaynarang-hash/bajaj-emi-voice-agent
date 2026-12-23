@@ -31,7 +31,7 @@ flowchart TD
 ```mermaid
 flowchart LR
     P[Caller] <--> V[Bolna call engine]
-    V --> S[Speech to text: Deepgram Nova-3 for English, Bolna Syl for Hindi]
+    V --> S[Speech to text: Deepgram Nova-3 for English and Hindi]
     S --> L[Language model: GPT-5.4 mini with our prompt]
     L --> T[Text to speech: Sarvam Bulbul v3, voice Priya]
     T --> V
@@ -55,7 +55,7 @@ flowchart LR
 
 | Part | Main | Backup |
 | --- | --- | --- |
-| Speech to text | Deepgram Nova-3 (English), Bolna Syl (Hindi) | Sarvam Saaras v3 |
+| Speech to text | Deepgram Nova-3 (English and Hindi) | Sarvam Saaras v3 (English), Bolna Syl (Hindi) |
 | Language model | OpenAI GPT-5.4 mini | The same model on Azure |
 | Voice | Sarvam Bulbul v3, Priya | Azure Neerja (English), Swara (Hindi) |
 | Mesa API | Three tools | Asha says nothing was saved, tries once more, then hands over |

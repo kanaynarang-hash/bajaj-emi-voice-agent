@@ -9,14 +9,14 @@
 | Measure | Result |
 | --- | --- |
 | Live API checks | 15 of 15 passed (23 December 2026) |
-| Agent test cases | 27 of 28 pass: 25 by chat, 2 by voice. 7 passed after a fix. 1 needs a new spoken call |
-| Reply time, median | 0.93 seconds (28 replies, 2 voice calls) |
-| Reply time, worst | 1.7 seconds |
+| Agent test cases | 29 of 29 pass: 24 by chat, 5 by voice. 9 passed after a fix |
+| Reply time, median | 0.91 seconds (42 replies, 5 voice calls) |
+| Reply time, worst | 2.1 seconds |
 | Cost per test call | US$0.15 on average ($0.165 for 2 min 45 s, $0.138 for 2 min 2 s) |
 
-Reply time is from Bolna's call log: from the caller's words reaching the language model to Asha's first audio. The 0.3 second wait that checks the caller has finished comes on top. Both calls were web calls on 23 December 2026 (runs 7f386df2 and d723050f).
+Reply time is from Bolna's call log: from the caller's words reaching the language model to Asha's first audio. The short pause that checks the caller has finished comes on top. It covers 5 web calls on 23 December 2026: 2 live calls and 3 test calls that replayed the caller's recorded words. Cost is from the 2 live calls.
 
-**What the voice calls taught us.** Asha asked for the loan ID again when it came in pieces, asked "Shall I note it?" with no date agreed, and used an English waiting line in a Hindi call. We changed the prompt and tools for all three. The first two pass by chat; the Hindi line needs a new voice call.
+**What the voice calls taught us.** Four faults showed up only by voice. Asha asked for the loan ID again when it came in pieces, asked "Shall I note it?" with no date agreed, used an English waiting line in a Hindi call, and missed short Hindi answers. We changed the prompt, the tools and the Hindi speech to text. On the same recorded words, Deepgram Nova-3 heard every part, while Bolna Syl and Sarvam Saaras v4 each missed some.
 
 ## Business case (estimates)
 
