@@ -21,6 +21,7 @@ bolna-widget{display:block;margin:28px 0}
 <h1>Call Asha</h1>
 <p>Asha is an AI voice agent that reminds borrowers about an EMI. Press the button, allow the microphone, and answer as one of the borrowers below.</p>
 <bolna-widget agent-id="06cfe2cc-9fac-4361-aad7-59b1bef85bac" public-key="pk_42653dbbbeed298bb4f9cdd28103c4d5" variant="card" heading="Call Asha" subheading="English or Hindi" color="#002953"></bolna-widget>
+<p id="help" role="status">Slow to start, or the sound stops? <a href="?backup=1">Use the backup connection</a>.</p>
 <h2>Who to play</h2>
 <table>
 <tr><th>Borrower</th><th>Loan ID</th><th>Date of birth</th><th>EMI</th></tr>
@@ -32,6 +33,27 @@ bolna-widget{display:block;margin:28px 0}
 <p>Say you are the borrower’s wife. Give a wrong date of birth. Say “maybe” when she reads the date back. Switch to Hindi.</p>
 <p class="note">Student project for Mesa School of Business. Not an official Bajaj Finance service. All borrowers are made up. Calls are recorded, so please don’t share real personal details.</p>
 </main>
+<script>
+// Some networks break the direct audio route. The backup sends audio through Bolna's relay servers.
+const backup = new URLSearchParams(location.search).has("backup");
+const help = document.getElementById("help");
+if (backup) {
+  const Direct = window.RTCPeerConnection;
+  window.RTCPeerConnection = class extends Direct {
+    constructor(config) { super({ ...config, iceTransportPolicy: "relay" }); }
+  };
+  help.innerHTML = 'You are on the backup connection. <a href="./">Use the normal one</a>.';
+}
+let started = 0;
+const widget = document.querySelector("bolna-widget");
+widget.addEventListener("call-start", () => { started = Date.now(); });
+const dropped = () => {
+  help.innerHTML = backup ? "Call cut off? Try another Wi-Fi or mobile data, then call again."
+    : 'Call cut off? <a href="?backup=1">Switch to the backup connection</a> and call again.';
+};
+widget.addEventListener("call-end", () => { if (Date.now() - started < 20000) dropped(); });
+widget.addEventListener("error", dropped);
+</script>
 <!-- This public key is meant for web pages: it can only start web calls from this site. -->
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 </body>

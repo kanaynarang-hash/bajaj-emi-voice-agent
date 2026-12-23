@@ -47,7 +47,7 @@ def apply(agent, with_key):
     task["task_config"].update(call_cancellation_prompt=read("hangup_prompt.md"),
                                hangup_after_LLMCall=True, noise_cancellation_level=85,
                                check_user_online_message=NOT_HEARD, trigger_user_online_message_after=7,
-                               incremental_delay=700,  # callers pause inside a loan ID or a birth date
+                               incremental_delay=500,  # callers pause inside a loan ID or a birth date
                                call_hangup_message={"en": "", "hi": ""})  # Asha says her own goodbye
     tools = task["tools_config"]
     tools["transcriber"]["fallbacks"] = STT_BACKUP
