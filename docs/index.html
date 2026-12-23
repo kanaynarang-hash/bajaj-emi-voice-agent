@@ -52,7 +52,7 @@ const dropped = () => {
     : 'Call cut off? <a href="?backup=1">Switch to the backup connection</a> and call again.';
 };
 widget.addEventListener("call-end", () => { if (Date.now() - started < 20000) dropped(); });
-widget.addEventListener("error", dropped);
+widget.addEventListener("error", () => { help.textContent = "The call did not start. Wait 30 seconds, then press Call Asha again."; });
 </script>
 <!-- This public key is meant for web pages: it can only start web calls from this site. -->
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
