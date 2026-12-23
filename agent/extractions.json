@@ -1,0 +1,12 @@
+[
+  {"name": "Call outcome", "category": "EMI reminder", "question": "What was the final result of this EMI reminder call?", "is_objective": true, "objective_options": [
+    {"value": "payment_date_saved", "condition": "The agent confirmed that a payment date was noted"},
+    {"value": "payment_link_created", "condition": "The agent confirmed that a payment link was created"},
+    {"value": "already_paid", "condition": "The agent said the EMI is already paid and nothing is due"},
+    {"value": "transferred", "condition": "The agent said it is transferring the caller to a colleague"},
+    {"value": "wrong_person", "condition": "Someone other than the customer answered, or it was a wrong number"},
+    {"value": "not_verified", "condition": "The loan ID and date of birth were never matched"},
+    {"value": "no_commitment", "condition": "The customer was verified but nothing was saved and no other option fits"}
+  ]},
+  {"name": "Promised date", "category": "EMI reminder", "question": "Which payment date did the agent confirm as noted? Reply only as YYYY-MM-DD, or none if no date was noted.", "is_subjective": true, "subjective_type": "text"}
+]

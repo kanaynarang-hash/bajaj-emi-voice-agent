@@ -2,6 +2,8 @@
 
 Asha is an AI voice agent built on [Bolna](https://bolna.ai). She calls a borrower, checks who they are, says what is due, and then either records a payment date or creates a payment link. She speaks English and Hindi. For hardship, disputes or a request for a person, she stops asking for payment, says she is transferring the caller, and ends the call.
 
+**Call her:** https://kanaynarang-hash.github.io/bajaj-emi-voice-agent/ (Chrome, allow the microphone). **Bolna agent ID:** `06cfe2cc-9fac-4361-aad7-59b1bef85bac`
+
 This is a student project (MRS #4). It uses made-up loan records and is not an official Bajaj Finance product.
 
 ## How a call runs
@@ -42,10 +44,23 @@ flowchart LR
 | `agent/welcome_message.txt` | The greeting |
 | `agent/hangup_prompt.md` | When the call may end |
 | `agent/tools/*.json` | The three tools, with a placeholder instead of the key |
+| `agent/extractions.json` | What Bolna logs after each call: outcome and promised date |
+| `docs/index.html` | The call page |
 | `evals/eval_set.csv` | Test cases with expected and actual results |
 | `ONE_PAGER.md` | Latency, cost per call and business case |
 | `setup_agent.py` | Updates the Bolna agent from these files |
 | `smoke_test.py` | 15 checks against the live API |
+
+## If a provider goes down
+
+| Part | Main | Backup |
+| --- | --- | --- |
+| Speech to text | Deepgram Nova-3 (English), Bolna Syl (Hindi) | Sarvam Saaras v3 |
+| Language model | OpenAI GPT-5.4 mini | The same model on Azure |
+| Voice | Sarvam Bulbul v3, Priya | Azure Neerja (English), Swara (Hindi) |
+| Mesa API | Three tools | Asha says nothing was saved, tries once more, then hands over |
+
+The three provider backups are set in Bolna. We have not forced a provider to fail, so they are not tested.
 
 ## Safety rules
 
