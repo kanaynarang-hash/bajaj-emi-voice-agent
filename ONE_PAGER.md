@@ -9,7 +9,7 @@
 | Measure | Result |
 | --- | --- |
 | Live API checks | 15 of 15 passed (23 December 2026) |
-| Agent test cases, by chat | 18 of 24 pass, 3 of them after a fix. 2 partly run, 4 not run |
+| Agent test cases, by chat | 22 of 24 pass, 4 of them after a fix. 2 not run |
 | Reply time, median | TO FILL |
 | Reply time, worst | TO FILL |
 | Cost per test call | TO FILL |
@@ -21,12 +21,12 @@
 | Talk time | 3 min | 2 min |
 | Agent or AI time | ₹20.00 | ₹11.04 |
 | Phone line | ₹1.00 | Included |
-| 15% passed to a person | None | ₹3.15 |
+| 15% that still need a person | None | ₹3.15 |
 | **Total** | **₹21.00** | **₹14.19** |
 
 At 100,000 calls a month that saves about ₹6.8 lakh, or 32% per call. If setup costs ₹5 lakh, it pays back in under one month.
 
-Only the ₹5.52 a minute is a listed price ([Bolna Standard rate](https://www.bolna.ai/pricing), phone line included). We estimated the rest: ₹40,000 a month per agent, 100 talk hours a month, call lengths, volume, setup cost and 15% handover.
+Only the ₹5.52 a minute is a listed price ([Bolna Standard rate](https://www.bolna.ai/pricing), phone line included). We estimated the rest: ₹40,000 a month per agent, 100 talk hours a month, call lengths, volume, setup cost and the 15% that still need a person.
 
 ## Pilot
 

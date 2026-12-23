@@ -1,6 +1,6 @@
 # Bajaj Finance EMI reminder voice agent
 
-Asha is an AI voice agent built on [Bolna](https://bolna.ai). She calls a borrower, checks who they are, says what is due, and then either records a payment date or creates a payment link. She speaks English and Hindi, and passes hard cases to a person.
+Asha is an AI voice agent built on [Bolna](https://bolna.ai). She calls a borrower, checks who they are, says what is due, and then either records a payment date or creates a payment link. She speaks English and Hindi. For hardship, disputes or a request for a person, she stops asking for payment and points the caller to customer support.
 
 This is a student project (MRS #4). It uses made-up loan records and is not an official Bajaj Finance product.
 
@@ -21,7 +21,7 @@ flowchart TD
     G -- Clear yes --> I[[send_payment_link]]
     H --> J[Confirm. End]
     I --> J
-    E -- Hardship, dispute, wants a person --> K[Hand over to a person]
+    E -- Hardship, dispute, wants a person --> K[Stop asking for payment. Point to customer support. End]
 ```
 
 ## What is in the call
@@ -74,5 +74,6 @@ You need Python 3, a Bolna account and a Mesa Sandbox key. There is nothing to i
 ## Known limits
 
 - Someone who knows both the loan ID and the date of birth would pass the check. A real launch should add a one-time code or a registered number check.
+- There is no call transfer. The caller has to contact customer support.
 - Dates in the prompt are fixed for 23 December 2026 to 4 January 2027, to match the sandbox.
 - The sandbox creates a payment link but does not send a real SMS.

@@ -4,4 +4,5 @@ End the call only after you have said goodbye, in one of these cases:
 - another person answered, and you asked for a call-back time
 - it is a wrong number, or the caller asked to end the call
 - verification failed twice
-Do not end the call while the caller is speaking, while a question is unanswered, while a tool is running, or when the caller needs a transfer to a human.
+- the caller needs customer support, you have told them so, and they have nothing else to ask
+Do not end the call while the caller is speaking, while a question is unanswered, or while a tool is running.
