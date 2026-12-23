@@ -2,7 +2,7 @@
 
 **What it does.** Asha calls a borrower, checks the loan ID and date of birth, says what is due, and records a payment date or creates a payment link after a clear yes.
 
-**Where things are.** Prompt: `agent/system_prompt.md`. Tools: `agent/tools/`. Test log: `evals/eval_set.csv`.
+**Where things are.** [Prompt](agent/system_prompt.md). [Tool JSON](agent/tools). [Test log](evals/eval_set.csv). [Call page](https://kanaynarang-hash.github.io/bajaj-emi-voice-agent/). [Pitch deck](https://claude.ai/artifact/RrKpmNY8sx7coqPe52CzEy).
 
 ## Measured results
 
